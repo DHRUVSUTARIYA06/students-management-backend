@@ -1,0 +1,15 @@
+C - Creat
+
+R - Read
+GET - /students
+
+
+
+U - Update
+
+
+
+
+
+
+D - Delete
