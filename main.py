@@ -1,5 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,HTTPException
 import psycopg2
+from pydantic import BaseModel
 app = FastAPI()
 
 
@@ -17,6 +18,12 @@ connection = psycopg2.connect(
     user = 'postgres',
     password = 'Dhruv@8986'
 )
+
+
+class Students(BaseModel):
+    id : int
+    name : str
+    course : str
 
 
 # get all students
@@ -40,14 +47,30 @@ def get_all_students():
 #get singel students
 @app.get('/students/{id}')
 def get_single_student(id : int):
-    cursor = connection.cursor()
-    cursor.execute('SELECT * FROM  students WHERE id=%s',(id,))
-    row = cursor.fetchone()
-    return {
-        'id' : row[0],
-        'name' : row[1],
-        'course' : row[2]
-    }
+    try:
+        cursor = connection.cursor()
+        cursor.execute('SELECT * FROM  students WHERE id=%s',(id,))
+        row = cursor.fetchone()
+        cursor.close()
+        return {
+            'id' : row[0],
+            'name' : row[1],
+            'course' : row[2]
+        }
+    except:
+        raise HTTPException(status_code = 404,detail='ID Not Found')
 
+# create Studetn Record
 
+@app.post('/students')
+def create_students_record(student : Students):
+    try:
+        # print(student.id,student.name,student.course)
+        cursor = connection.cursor()
+        cursor.execute('INSERT INTO students VALUES (%s,%s,%s)',(student.id,student.name,student.course))
+        connection.commit()
+        return HTTPException(status_code=200,detail='Studetn Record Sucseesfully Created')
+    except psycopg2.IntegrityError:
+        connection.rollback()
+        return HTTPException(status_code=400,detail='ID Alredy Exist')
 
