@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://127.0.0.1:8000/students/101
+method: PATCH
+body:
+  type: json
+  content: "  {\r
+
+    \        \"name\": \"Steve Sutariya\" \r
+
+    }"
+order: 5000
