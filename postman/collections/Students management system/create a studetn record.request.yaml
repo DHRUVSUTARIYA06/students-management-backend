@@ -5,9 +5,9 @@ body:
   type: json
   content: "{\r
 
-    \    \"id\" : 103,\r
+    \    \"id\" : 101,\r
 
-    \    \"name\" : \"Dennis\",\r
+    \    \"name\" : \"Dennis RAM\",\r
 
     \    \"course\" : \"Agentic AI\"\r
 
