@@ -1,11 +1,7 @@
 $kind: http-request
-url: http://127.0.0.1:8000/students/101
+url: http://127.0.0.1:8000/students/102
 method: PATCH
 body:
   type: json
-  content: "  {\r
-
-    \        \"name\": \"Steve Sutariya\" \r
-
-    }"
+  content: "  {\r\n        \"id\" : 101 \r\n}"
 order: 5000

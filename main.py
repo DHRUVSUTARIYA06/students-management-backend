@@ -114,4 +114,19 @@ def updare_student_name(id : int,student : Students):
     except psycopg2.IntegrityError:
                 connection.rollback()
                 cursor.close()
-                raise HTTPException(status_code=400,detail='ID Alredy Exist') 
+                raise HTTPException(status_code=400,detail='ID Alredy Exist')
+        
+
+# DElete Studetn record 
+@app.delete('/students/{id}')
+def delete_student_record(id: int):
+    cursor = connection.cursor()
+    try:
+        cursor.execute('DELETE FROM students WHERE id=%s', (id,))
+        if cursor.rowcount == 0:
+            connection.rollback()
+            raise HTTPException(status_code=404, detail='ID Does Not Exist')
+        connection.commit()
+        return {'detail': 'Student record deleted successfully'}
+    finally:
+        cursor.close()
